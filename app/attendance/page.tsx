@@ -22,12 +22,18 @@ export default async function AttendancePage({
 
     const user = await prisma.user.findUnique({
         where: { email: session.user.email },
-        include: { employee: true }
+        include: {
+            employee: true,
+            memberships: { where: { status: "ACTIVE" }, select: { tenantId: true }, take: 1 },
+        }
     });
 
     if (!user) redirect("/login");
 
     const userRole = user.role;
+    const tenantId = user.employee?.tenantId || user.memberships?.[0]?.tenantId || null;
+    const isSuperAdmin = userRole === "SUPER_ADMIN";
+    const empTenantFilter = !isSuperAdmin && tenantId ? { tenantId } : {};
     const params = await searchParams;
     const showAll = params.all === "true";
     const view = params.view || ((userRole === "ADMIN" || userRole === "HR" || userRole === "MANAGER") ? "today" : "history");
@@ -38,7 +44,7 @@ export default async function AttendancePage({
     const tomorrow = new Date(today.getTime() + 24 * 60 * 60 * 1000);
 
     const allActiveEmployees = await prisma.employee.findMany({
-        where: { isActive: true },
+        where: { isActive: true, ...empTenantFilter },
         include: { shift: true },
         orderBy: { firstName: 'asc' }
     });
@@ -48,7 +54,8 @@ export default async function AttendancePage({
             date: {
                 gte: today,
                 lt: tomorrow
-            }
+            },
+            ...(!isSuperAdmin && tenantId ? { employee: { tenantId } } : {})
         },
         include: { employee: { include: { shift: true } } }
     });

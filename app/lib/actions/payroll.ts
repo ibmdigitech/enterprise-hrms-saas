@@ -5,11 +5,36 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { getConfig } from "@/lib/config-service";
 
-export async function upsertSalaryStructure(formData: FormData) {
+const PAYROLL_ADMIN_ROLES = ["ADMIN", "HR", "HR_MANAGER", "COMPANY_ADMIN", "SUPER_ADMIN"];
+
+async function getPayrollAuthContext() {
     const session = await auth();
-    if (!session || !["ADMIN", "HR"].includes((session.user as { role: string }).role)) {
+    const role = (session?.user as { role?: string } | undefined)?.role;
+    if (!session?.user?.email || !role || !PAYROLL_ADMIN_ROLES.includes(role)) {
+        return null;
+    }
+
+    const dbUser = await prisma.user.findUnique({
+        where: { email: session.user.email },
+        select: {
+            role: true,
+            employee: { select: { tenantId: true } },
+            memberships: { where: { status: "ACTIVE" }, select: { tenantId: true }, take: 1 },
+        },
+    });
+
+    const tenantId = dbUser?.employee?.tenantId || dbUser?.memberships?.[0]?.tenantId || null;
+    const isSuperAdmin = (dbUser?.role || role) === "SUPER_ADMIN";
+
+    return { session, role, tenantId, isSuperAdmin };
+}
+
+export async function upsertSalaryStructure(formData: FormData) {
+    const ctx = await getPayrollAuthContext();
+    if (!ctx) {
         return { success: false, message: "Unauthorized" };
     }
+    const { session, tenantId, isSuperAdmin } = ctx;
 
     const employeeId = formData.get("employeeId") as string;
     const ctc = parseFloat(formData.get("ctc") as string) || 0;
@@ -24,6 +49,16 @@ export async function upsertSalaryStructure(formData: FormData) {
     const paymentMethod = formData.get("paymentMethod") as string || "BANK_TRANSFER";
 
     try {
+        if (!isSuperAdmin && tenantId) {
+            const targetEmp = await prisma.employee.findUnique({
+                where: { id: employeeId },
+                select: { tenantId: true },
+            });
+            if (!targetEmp || targetEmp.tenantId !== tenantId) {
+                return { success: false, message: "Unauthorized: employee belongs to another tenant" };
+            }
+        }
+
         const data = {
             ctc, basic, housingAllowance, transportAllowance, medicalAllowance, foodAllowance, travelAllowance, commission, otherAllowances, paymentMethod
         };
@@ -52,13 +87,18 @@ export async function upsertSalaryStructure(formData: FormData) {
 }
 
 export async function generatePayroll(month: number, year: number) {
-    const session = await auth();
-    if (!session || !["ADMIN", "HR"].includes((session.user as { role: string }).role)) {
+    const ctx = await getPayrollAuthContext();
+    if (!ctx) {
         return { success: false, message: "Unauthorized" };
     }
+    const { tenantId, isSuperAdmin } = ctx;
 
     try {
         const employees = await prisma.employee.findMany({
+            where: {
+                isActive: true,
+                ...(tenantId && !isSuperAdmin ? { tenantId } : {}),
+            },
             include: { salaryStructure: true }
         });
 
@@ -239,10 +279,11 @@ export async function generatePayroll(month: number, year: number) {
 }
 
 export async function updatePayrollStatus(recordId: string, status: string) {
-    const session = await auth();
-    if (!session || !["ADMIN", "HR"].includes((session.user as { role: string }).role)) {
+    const ctx = await getPayrollAuthContext();
+    if (!ctx) {
         return { success: false, message: "Unauthorized" };
     }
+    const { session, tenantId, isSuperAdmin } = ctx;
 
     try {
         const updateData: any = { status };

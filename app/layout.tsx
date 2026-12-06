@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
-import { Sidebar } from "@/components/layout/SidebarOptimized";
-import { AppHeader } from "@/components/layout/AppHeader";
+import { AppShell } from "@/components/layout/AppShell";
 import { AIChatDrawer } from "@/components/ai/ai-chat-drawer";
 import { Toaster } from "sonner";
 import { Providers } from "@/components/common/Providers";
@@ -106,25 +105,14 @@ export default async function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-slate-50 dark:bg-slate-900`}
       >
         <Providers>
-          {isSuperAdminPortal || isLoginPage ? (
-            children
-          ) : (
-            <div className="flex h-screen overflow-hidden">
-              {isLoggedIn && <Sidebar user={userWithPhoto} currentTenantName={currentTenantName} />}
-              <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-                {isLoggedIn && (
-                  <AppHeader
-                    user={userWithPhoto}
-                    currentTenantName={currentTenantName}
-                    tenants={userTenants}
-                  />
-                )}
-                <main className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-6">
-                  {children}
-                </main>
-              </div>
-            </div>
-          )}
+          <AppShell
+            isLoggedIn={isLoggedIn}
+            user={userWithPhoto}
+            currentTenantName={currentTenantName}
+            tenants={userTenants}
+          >
+            {children}
+          </AppShell>
           {isLoggedIn && !isLoginPage && (
             <AIChatDrawer userRole={userWithPhoto?.role} userName={userWithPhoto?.name} />
           )}

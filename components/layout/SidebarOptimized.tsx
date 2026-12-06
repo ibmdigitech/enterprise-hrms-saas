@@ -57,30 +57,30 @@ export function Sidebar({ user, currentTenantName }: SidebarProps) {
       </div>
 
       {/* ── Footer ───────────────────────────────────────────────── */}
-      <div className="relative z-10 border-t p-3 space-y-2 border-sidebar-border">
+      <div className="relative z-10 border-t px-2.5 py-2 space-y-1.5 border-sidebar-border">
         {/* Super Admin Quick Access Pill (for Super Admin users) */}
         {user?.role === "SUPER_ADMIN" && (
           <Link
             href="/super-admin/dashboard"
-            className="flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-sidebar-accent to-violet-950/80 px-3 py-2 text-sidebar-primary ring-1 ring-sidebar-ring/30 transition-all hover:ring-sidebar-ring/60 hover:text-sidebar-primary-foreground"
+            className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-sidebar-accent to-violet-950/80 px-2.5 py-1.5 text-sidebar-primary ring-1 ring-sidebar-ring/30 transition-all hover:ring-sidebar-ring/60 hover:text-sidebar-primary-foreground"
           >
-            <ShieldAlert className="h-4 w-4 text-sidebar-primary shrink-0" />
-            <span className="text-[11px] font-bold tracking-wide">Super Admin Portal</span>
+            <ShieldAlert className="h-3.5 w-3.5 text-sidebar-primary shrink-0" />
+            <span className="text-[11px] font-semibold tracking-wide">Super Admin Portal</span>
           </Link>
         )}
 
         {/* System status pill - 0 Issues */}
-        <div className="flex items-center gap-2 rounded-xl bg-sidebar-accent px-3 py-2 ring-1 ring-sidebar-border">
+        <div className="flex items-center gap-1.5 rounded-lg bg-sidebar-accent px-2.5 py-1 ring-1 ring-sidebar-border">
           <div className="relative flex shrink-0 items-center justify-center">
             <Activity className="h-3 w-3 text-emerald-400" />
             <span className="absolute -top-0.5 -right-0.5 h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
           </div>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-sidebar-accent-foreground">0 Issues — All systems operational</span>
+          <span className="truncate text-[9px] font-semibold uppercase tracking-wider text-sidebar-accent-foreground">All systems operational</span>
         </div>
 
         {/* User + Sign out */}
-        <div className="flex items-center gap-2.5 rounded-xl px-2 py-1.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-teal-500 text-[11px] font-black text-primary-foreground shadow">
+        <div className="flex items-center gap-2 rounded-lg px-1.5 py-1">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-teal-500 text-[10px] font-black text-primary-foreground shadow">
             {initials}
           </div>
           <div className="min-w-0 flex-1">

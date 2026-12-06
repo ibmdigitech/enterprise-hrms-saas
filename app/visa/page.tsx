@@ -65,12 +65,24 @@ export default async function VisaCompliancePage() {
     if (!session?.user) redirect("/login");
 
     const userRole = (session.user as { role: string }).role;
-    if (!["ADMIN", "HR", "MANAGER"].includes(userRole)) {
+    if (!["ADMIN", "HR", "MANAGER", "HR_MANAGER", "COMPANY_ADMIN", "SUPER_ADMIN"].includes(userRole)) {
         redirect("/staff-services");
     }
 
+    const dbUser = session.user.email
+        ? await prisma.user.findUnique({
+              where: { email: session.user.email },
+              select: {
+                  employee: { select: { tenantId: true } },
+                  memberships: { where: { status: "ACTIVE" }, select: { tenantId: true }, take: 1 },
+              },
+          })
+        : null;
+    const tenantId = dbUser?.employee?.tenantId || dbUser?.memberships?.[0]?.tenantId || null;
+    const isSuperAdmin = userRole === "SUPER_ADMIN";
+
     const employees = await prisma.employee.findMany({
-        where: { isActive: true },
+        where: { isActive: true, ...(!isSuperAdmin && tenantId ? { tenantId } : {}) },
         orderBy: { firstName: "asc" }
     });
 

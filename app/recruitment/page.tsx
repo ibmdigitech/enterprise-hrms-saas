@@ -15,7 +15,10 @@ export default async function RecruitmentPage() {
 
     const user = await prisma.user.findUnique({
         where: { email: session.user.email },
-        include: { employee: true }
+        include: {
+            employee: true,
+            memberships: { where: { status: "ACTIVE" }, select: { tenantId: true }, take: 1 },
+        }
     });
 
     if (

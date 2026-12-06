@@ -43,7 +43,10 @@ export default async function PayrollPage() {
 
     const user = await prisma.user.findUnique({
         where: { email: session!.user!.email! },
-        include: { employee: true }
+        include: {
+            employee: true,
+            memberships: { where: { status: "ACTIVE" }, select: { tenantId: true }, take: 1 },
+        }
     });
 
     if (!user) redirect("/dashboard");
@@ -60,8 +63,10 @@ export default async function PayrollPage() {
         userRole === "COMPANY_ADMIN" ||
         userRole === "SUPER_ADMIN";
 
-    const payrollScope: { employeeId?: string } | null = canViewAllPayroll
-        ? {}
+    const tenantId = user.employee?.tenantId || user.memberships?.[0]?.tenantId || null;
+
+    const payrollScope: { employeeId?: string; employee?: { tenantId: string } } | null = canViewAllPayroll
+        ? (userRole !== "SUPER_ADMIN" && tenantId ? { employee: { tenantId } } : {})
         : user.employee
             ? { employeeId: user.employee.id }
             : null;

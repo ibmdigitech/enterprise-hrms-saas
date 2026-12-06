@@ -23,9 +23,14 @@ export default async function ExitsPage() {
         return <main className="mx-auto max-w-3xl p-6"><Card><CardHeader><CardTitle>Access unavailable</CardTitle><CardDescription>Your account does not have access to resignation requests.</CardDescription></CardHeader></Card></main>;
     }
 
+    const isSuperAdmin = user.role === "SUPER_ADMIN";
+    const tenantId = user.tenantId || null;
+    const exitTenantWhere = !isSuperAdmin && tenantId ? { employee: { tenantId } } : undefined;
+    const empTenantWhere = !isSuperAdmin && tenantId ? { tenantId } : {};
+
     const [exitCases, employees] = await Promise.all([
         prisma.exitCase.findMany({
-            where: canViewAll ? undefined : { employeeId: user.employeeId ?? "__no_employee_record__" },
+            where: canViewAll ? exitTenantWhere : { employeeId: user.employeeId ?? "__no_employee_record__" },
             select: {
                 id: true,
                 type: true,
@@ -41,7 +46,7 @@ export default async function ExitsPage() {
         }),
         canManage
             ? prisma.employee.findMany({
-                where: { isActive: true },
+                where: { isActive: true, ...empTenantWhere },
                 select: { id: true, firstName: true, lastName: true, employeeCode: true },
                 orderBy: [{ firstName: "asc" }, { lastName: "asc" }],
             })

@@ -198,23 +198,31 @@ export default async function LeavesPage() {
 
     const user = await prisma.user.findUnique({
         where: { email: session.user.email },
-        include: { employee: true }
+        include: {
+            employee: true,
+            memberships: { where: { status: "ACTIVE" }, select: { tenantId: true }, take: 1 },
+        }
     });
     if (!user) redirect("/login");
 
     const userRole = user.role;
-    const isAdmin = userRole === "ADMIN" || userRole === "HR";
+    const isAdmin = ["ADMIN", "HR", "HR_MANAGER", "COMPANY_ADMIN", "SUPER_ADMIN"].includes(userRole);
+    const tenantId = user.employee?.tenantId || user.memberships?.[0]?.tenantId || null;
+    const isSuperAdmin = userRole === "SUPER_ADMIN";
+    const tenantWhere = !isSuperAdmin && tenantId ? { employee: { tenantId } } : {};
 
     // Fetch leave requests based on role
     let allLeaves: any[] = [];
 
     if (isAdmin) {
         allLeaves = await prisma.leaveRequest.findMany({
+            where: tenantWhere,
             include: { employee: true },
             orderBy: { createdAt: "desc" },
         });
     } else if (userRole === "MANAGER") {
         allLeaves = await prisma.leaveRequest.findMany({
+            where: tenantWhere,
             include: { employee: true },
             orderBy: { createdAt: "desc" },
         });
