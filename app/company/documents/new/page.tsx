@@ -97,34 +97,33 @@ export default function NewCompanyDocumentPage() {
                             </div>
                         </div>
 
-                        <div className="space-y-2">
+                        <div className="space-y-1.5">
                             <Label htmlFor="description">Description</Label>
-                            <Textarea id="description" name="description" placeholder="Brief description of the document..." rows={3} />
+                            <Textarea id="description" name="description" placeholder="Brief description of the document..." rows={2} />
                         </div>
 
-                        <div className="space-y-2">
+                        <div className="space-y-1.5">
                             <Label htmlFor="documentFile">Upload PDF *</Label>
                             <Input id="documentFile" name="documentFile" type="file" accept="application/pdf,.pdf" required />
                             <p className="text-xs text-slate-500">PDF only, maximum 5 MB.</p>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4">
-                            <div className="space-y-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div className="space-y-1.5">
                                 <Label htmlFor="version">Version</Label>
                                 <Input id="version" name="version" placeholder="1.0" defaultValue="1.0" />
                             </div>
-                            <div className="space-y-2">
+                            <div className="space-y-1.5">
                                 <Label htmlFor="effectiveFrom">Effective From</Label>
                                 <DatePicker id="effectiveFrom" name="effectiveFrom" aria-label="Effective from date" />
                             </div>
+                            <div className="space-y-1.5">
+                                <Label htmlFor="effectiveTo">Effective To (optional)</Label>
+                                <DatePicker id="effectiveTo" name="effectiveTo" aria-label="Effective to date" />
+                            </div>
                         </div>
 
-                        <div className="space-y-2">
-                            <Label htmlFor="effectiveTo">Effective To (optional)</Label>
-                            <DatePicker id="effectiveTo" name="effectiveTo" aria-label="Effective to date" />
-                        </div>
-
-                        <div className="flex justify-end gap-3 pt-4">
+                        <div className="flex justify-end gap-3 pt-2">
                             <Link href="/company/documents">
                                 <Button type="button" variant="outline">Cancel</Button>
                             </Link>

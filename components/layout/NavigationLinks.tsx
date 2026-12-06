@@ -75,7 +75,9 @@ export const sidebarItems: NavItem[] = [
 
   /* ── WORKFLOWS ─────────────────────────────────────────────── */
   { title: "Workflow Designer", href: "/workflows", icon: GitBranch, iconColor: "text-violet-400", permission: PERMISSIONS.WORKFLOW_VIEW },
-  { title: "Custom Workflows", href: "/workflows", icon: Layers, iconColor: "text-violet-300", permission: PERMISSIONS.WORKFLOW_MANAGE },
+  { title: "Create Workflow", href: "/workflows/new", icon: Layers, iconColor: "text-violet-300", permission: PERMISSIONS.WORKFLOW_MANAGE },
+  { title: "Approval Queues", href: "/dashboard/approvals", icon: CheckCircle2, iconColor: "text-emerald-400", permission: PERMISSIONS.WORKFLOW_VIEW },
+  { title: "Role Approvals", href: "/dashboard/approvals/roles", icon: Shield, iconColor: "text-amber-400", permission: PERMISSIONS.WORKFLOW_MANAGE },
 
   /* ── FINANCE & ADMIN ──────────────────────────────────── */
   { title: "Finance Overview", href: "/finance", icon: Building2, iconColor: "text-emerald-400", permission: PERMISSIONS.FINANCE_VIEW },
@@ -150,7 +152,7 @@ export const navigationGroups: NavGroupDef[] = [
     icon: GitBranch,
     color: "text-violet-400",
     collapsible: true,
-    links: ["/workflows"],
+    links: ["/workflows", "/workflows/new", "/dashboard/approvals", "/dashboard/approvals/roles"],
   },
   {
     title: "TALENT",

@@ -11,7 +11,7 @@ interface RolesClientProps {
 
 export function RolesClient({ data }: RolesClientProps) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
@@ -28,7 +28,7 @@ export function RolesClient({ data }: RolesClientProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         {data.roles.map((r) => (
           <div
             key={r.role}
@@ -52,7 +52,7 @@ export function RolesClient({ data }: RolesClientProps) {
                 <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-2 flex items-center gap-1.5">
                   <Lock className="h-3 w-3 text-muted-foreground" /> Scope: {r.scope}
                 </div>
-                <ul className="space-y-1.5">
+                <ul className="space-y-1">
                   {r.permissions.map((p: string, idx: number) => (
                     <li key={idx} className="flex items-start gap-2 text-xs text-muted-foreground">
                       <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
@@ -63,7 +63,7 @@ export function RolesClient({ data }: RolesClientProps) {
               </div>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-border/60 flex items-center justify-between text-xs text-muted-foreground">
+            <div className="mt-3 pt-2 border-t border-border/60 flex items-center justify-between text-[11px] text-muted-foreground">
               <span>Status: Built-in System Role</span>
               <span className="text-muted-foreground font-medium">Immutable</span>
             </div>

@@ -82,7 +82,7 @@ docker build -t hrms-saas .
 
 ```yaml
 # docker-compose.yml
-version: '3.8'
+version: "3.8"
 services:
   postgres:
     image: postgres:16
@@ -162,6 +162,7 @@ npm run seed
 ```
 
 Default super admin (from seed):
+
 - Email: `superadmin@hrms.local`
 - Password: `SuperAdmin@123`
 
@@ -189,11 +190,13 @@ EMAIL_FROM="HRMS <noreply@your-domain.com>"
 ### 4. OAuth Providers (Optional)
 
 **Google:**
+
 1. Google Cloud Console → APIs & Services → Credentials
 2. Create OAuth 2.0 Client ID
 3. Authorized redirect: `https://your-domain.com/api/auth/callback/google`
 
 **Microsoft Entra ID:**
+
 1. Azure Portal → App Registrations
 2. Redirect URI: `https://your-domain.com/api/auth/callback/microsoft-entra-id`
 3. Copy Client ID, Secret, Tenant ID
@@ -202,10 +205,10 @@ EMAIL_FROM="HRMS <noreply@your-domain.com>"
 
 ## 🔐 Default Credentials (Development)
 
-| Role | Email | Password |
-|------|-------|----------|
+| Role        | Email                   | Password         |
+| ----------- | ----------------------- | ---------------- |
 | Super Admin | `superadmin@hrms.local` | `SuperAdmin@123` |
-| Admin | `admin@techsafe.com` | `Admin@123456` |
+| Admin       | `admin@techsafe.com`    | `Admin@123456`   |
 
 **⚠️ Change passwords immediately in production!**
 
@@ -265,13 +268,13 @@ node scripts/force-password-rotation.cjs --apply
 
 ## 🔍 Troubleshooting
 
-| Issue | Solution |
-|-------|----------|
-| `pg` module not found | `npm install pg @types/pg` |
-| Prisma client out of sync | `npm run postinstall` |
-| OAuth not working | Check redirect URLs match exactly |
-| Activation links fail | Verify SMTP config, check spam folder |
-| Build fails on types | Fix TypeScript errors in pre-existing files |
+| Issue                     | Solution                                    |
+| ------------------------- | ------------------------------------------- |
+| `pg` module not found     | `npm install pg @types/pg`                  |
+| Prisma client out of sync | `npm run postinstall`                       |
+| OAuth not working         | Check redirect URLs match exactly           |
+| Activation links fail     | Verify SMTP config, check spam folder       |
+| Build fails on types      | Fix TypeScript errors in pre-existing files |
 
 ---
 
@@ -285,5 +288,5 @@ node scripts/force-password-rotation.cjs --apply
 
 ---
 
-*Generated: 2026-11-04*
-*HRMS SaaS Platform*
+_Generated: 2026-11-04_
+_HRMS SaaS Platform_

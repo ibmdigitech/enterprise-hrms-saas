@@ -444,37 +444,35 @@ export default function ConfigPageClient() {
 
             {/* Main Tabs Container */}
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full min-w-0 space-y-8">
-                {/* Scrollable module tab pills */}
-                <div className="w-full min-w-0 overflow-x-auto rounded-3xl bg-slate-100/50 dark:bg-slate-900/50 p-2 border border-slate-200/50 dark:border-slate-800/50 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                    <TabsList className="bg-transparent h-auto p-0 gap-2 w-max min-w-full justify-start">
-                        {MODULES.map(m => {
-                            // Count how many unsaved edits in this module
-                            const moduleDirtyCount = configs.filter(
-                                (c) => c.module.toLowerCase() === m.id.toLowerCase() && dirtyConfigIds.has(c.id)
-                            ).length;
+                {/* Multi-row module cards grid */}
+                <TabsList className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 w-full h-auto bg-transparent p-0">
+                    {MODULES.map(m => {
+                        // Count how many unsaved edits in this module
+                        const moduleDirtyCount = configs.filter(
+                            (c) => c.module.toLowerCase() === m.id.toLowerCase() && dirtyConfigIds.has(c.id)
+                        ).length;
 
-                            return (
-                                <TabsTrigger
-                                    key={m.id}
-                                    value={m.id}
-                                    className={cn(
-                                        "px-4 sm:px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all duration-300 whitespace-nowrap shrink-0 relative",
-                                        "data-[state=active]:bg-white dark:data-[state=active]:bg-slate-800 data-[state=active]:text-indigo-600 data-[state=active]:shadow-xl data-[state=active]:shadow-indigo-500/10",
-                                        "data-[state=inactive]:text-slate-500 hover:text-indigo-600"
-                                    )}
-                                >
-                                    <m.icon className="h-4 w-4 mr-2 inline-block" />
-                                    {m.label}
-                                    {moduleDirtyCount > 0 && (
-                                        <span className="ml-2 inline-flex items-center justify-center h-4 w-4 rounded-full bg-amber-500 text-white text-[10px] font-bold">
-                                            {moduleDirtyCount}
-                                        </span>
-                                    )}
-                                </TabsTrigger>
-                            );
-                        })}
-                    </TabsList>
-                </div>
+                        return (
+                            <TabsTrigger
+                                key={m.id}
+                                value={m.id}
+                                className={cn(
+                                    "flex items-center justify-center gap-2 px-3 py-3 rounded-2xl text-xs font-black uppercase tracking-wider transition-all duration-200 border relative",
+                                    "data-[state=active]:bg-white dark:data-[state=active]:bg-slate-800 data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-500/40 data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/10",
+                                    "data-[state=inactive]:bg-slate-100/70 dark:data-[state=inactive]:bg-slate-900/60 data-[state=inactive]:border-slate-200/70 dark:data-[state=inactive]:border-slate-800/70 data-[state=inactive]:text-slate-600 dark:data-[state=inactive]:text-slate-400 hover:border-indigo-400/50 hover:text-indigo-600"
+                                )}
+                            >
+                                <m.icon className="h-4 w-4 shrink-0" />
+                                <span className="truncate">{m.label}</span>
+                                {moduleDirtyCount > 0 && (
+                                    <span className="inline-flex items-center justify-center h-4 w-4 shrink-0 rounded-full bg-amber-500 text-white text-[10px] font-bold">
+                                        {moduleDirtyCount}
+                                    </span>
+                                )}
+                            </TabsTrigger>
+                        );
+                    })}
+                </TabsList>
 
                 {MODULES.map(module => {
                     const moduleConfigs = filteredConfigs.filter(

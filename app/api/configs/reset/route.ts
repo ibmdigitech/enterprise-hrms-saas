@@ -13,6 +13,12 @@ const DEFAULT_CONFIGS = [
     { module: 'payroll', key: 'auto_generate_payroll', label: 'Auto Generate Payroll', type: 'boolean', value: 'false' },
     { module: 'payroll', key: 'WPS_enabled', label: 'WPS Enabled', type: 'boolean', value: 'true' },
 
+    // Workflow
+    { module: 'workflow', key: 'leave_approval_levels', label: 'Leave Approval Levels', type: 'select', value: '2', options: ['1', '2', '3'] },
+    { module: 'workflow', key: 'auto_escalate_hours', label: 'Auto-Escalate Pending (Hours)', type: 'number', value: '48' },
+    { module: 'workflow', key: 'require_hr_final_approval', label: 'Require HR Final Approval', type: 'boolean', value: 'true' },
+    { module: 'workflow', key: 'notify_on_stage_change', label: 'Notify on Stage Change', type: 'boolean', value: 'true' },
+
     // Attendance
     { module: 'attendance', key: 'working_hours_per_day', label: 'Working Hours/Day', type: 'number', value: '8' },
     { module: 'attendance', key: 'grace_period_minutes', label: 'Grace Period (Min)', type: 'number', value: '15' },
